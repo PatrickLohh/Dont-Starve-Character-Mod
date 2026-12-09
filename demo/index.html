@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>角色工坊 · 饥荒联机版角色 Mod</title>
+  <link rel="stylesheet" href="/demo.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark">角</span>
+      <div><h1>角色工坊</h1><p>把角色想法变成可玩的饥荒角色 Mod</p></div>
+      <span class="demo-badge">Demo</span>
+    </div>
+    <div class="header-actions">
+      <button id="new-project" class="button secondary">创建我的角色</button>
+      <button id="open-sample" class="button primary">体验已验收示例</button>
+    </div>
+  </header>
+
+  <nav class="steps" aria-label="制作步骤">
+    <button data-target="character-section" class="active"><span>1</span>角色设想</button>
+    <button data-target="master-section"><span>2</span>完整形象</button>
+    <button data-target="keypoint-section"><span>3</span>拆件定位</button>
+    <button data-target="preview-section"><span>4</span>动作验收</button>
+    <button data-target="export-section"><span>5</span>导出 Mod</button>
+  </nav>
+
+  <main class="workspace">
+    <section id="project-banner" class="project-banner" hidden>
+      <div><span class="eyebrow">当前角色</span><strong id="current-name">—</strong><span id="project-mode" class="pill">只读示例</span></div>
+      <p id="current-concept"></p>
+    </section>
+
+    <section id="character-section" class="card">
+      <div class="section-heading"><span class="step-number">1</span><div><h2>先说说你的角色</h2><p>外观越具体越好，复杂装饰会先按安全规则简化。</p></div></div>
+      <div class="form-grid">
+        <label>角色名字<input id="display-name" type="text" maxlength="40" placeholder="例如：灰羽"></label>
+        <label>英文标识<input id="character-name" type="text" value="my_character" pattern="[A-Za-z0-9_.\-]+" required><small>用于文件命名，只填英文字母、数字、下划线或连字符</small></label>
+        <label class="wide">外观与性格<textarea id="concept" rows="4" placeholder="例如：灰蓝短发，旧银灰短甲，单肩短披风；安静、谨慎，喜欢收集发光的小物件。"></textarea></label>
+        <label>玩法倾向<select id="gameplay"><option value="balanced">均衡</option><option value="survivor">生存</option><option value="fighter">战斗</option></select></label>
+        <label>原始身份参考图<input id="references" type="file" accept="image/png,image/jpeg" multiple><small>最多三张，仅用于当前角色生成</small></label>
+      </div>
+      <div class="button-row">
+        <button id="make-plan" class="button secondary">生成安全方案</button>
+        <button id="create-project" class="button primary" disabled>创建角色项目</button>
+      </div>
+      <div id="plan" class="plan" hidden>
+        <div class="plan-title"><strong id="plan-template"></strong><span id="plan-gameplay" class="pill"></span></div>
+        <div id="plan-rules" class="chips"></div>
+        <ol id="plan-steps"></ol>
+      </div>
+    </section>
+
+    <section id="master-section" class="card">
+      <div class="section-heading"><span class="step-number">2</span><div><h2>准备三个方向的完整形象</h2><p>AI 只画完整角色，不逐件生成。也可以上传自己已经画好的图片。</p></div></div>
+      <div class="direction-tabs" role="tablist">
+        <button data-direction="front" class="active">正面</button>
+        <button data-direction="side">侧面</button>
+        <button data-direction="back">背面</button>
+      </div>
+      <section id="keypoint-section" class="keypoint-panel">
+        <div class="keypoint-heading"><strong>3　拆件定位</strong><span>拖动彩色点到对应部件内部，再调整颈线。</span></div>
+        <div class="keypoint-toolbar">
+          <label><input id="show-keypoints" type="checkbox" checked> 显示关键点</label>
+          <button id="analyze-keypoints" class="button secondary" hidden>云端智能定位</button>
+          <button id="reset-keypoints" class="button secondary">恢复模板点</button>
+          <button id="save-keypoints" class="button primary">保存当前方向</button>
+        </div>
+        <label class="neck-control">颈线位置<input id="neck-ratio" type="range" min="40" max="85" value="63"><output id="neck-value">63%</output></label>
+        <div class="keypoint-legend"><span><i class="dot limbs"></i>四肢与鞋脚</span><span><i class="dot body"></i>躯干与腰部</span><span><i class="line"></i>头部与身体分界</span></div>
+        <p id="keypoint-note" class="fine-print">示例中可拖动体验，创建自己的项目后才能保存。</p>
+      </section>
+      <div class="master-layout">
+        <div class="master-stage-wrap">
+          <canvas id="master-canvas" aria-label="角色母版与拆件关键点"></canvas>
+          <div id="master-empty" class="empty-state">创建项目后，在这里生成或上传完整角色形象</div>
+        </div>
+        <aside class="master-actions">
+          <div id="master-status" class="status-box">尚未选择角色项目</div>
+          <label class="button secondary file-button">上传当前方向图片<input id="master-upload" type="file" accept="image/png,image/jpeg"></label>
+          <button id="check-generation" class="button secondary">检查云端生成条件</button>
+          <button id="generate-masters" class="button primary">云端生成三向形象</button>
+          <p class="fine-print">云端生成会调用现有混元服务并产生费用，点击后会再次确认。</p>
+          <button id="approve-masters" class="button secondary">我已完成三向目视验收</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="preview-section" class="card">
+      <div class="section-heading"><span class="step-number">4</span><div><h2>用游戏原有动作检查角色</h2><p>重点看待机、跑步和攻击时的关节、遮挡与闪烁。</p></div></div>
+      <div class="button-row">
+        <button id="build-preview" class="button primary">拆件并生成动作预览</button>
+        <a id="review-link" class="button secondary" target="_blank" hidden>打开验收帧总览</a>
+        <span id="geometry-status" class="pill" hidden></span>
+      </div>
+      <div id="preview-empty" class="empty-preview">示例会直接展示动作；新项目需要先完成母版验收。</div>
+      <iframe id="animation-preview" title="角色原生动画预览" hidden></iframe>
+    </section>
+
+    <section id="export-section" class="card">
+      <div class="section-heading"><span class="step-number">5</span><div><h2>导出基础角色 Mod</h2><p>包含角色注册、原生动作、贴图和基础界面。专属技能与完整台词仍需后续制作。</p></div></div>
+      <div class="button-row">
+        <button id="export-mod" class="button primary">导出我的 Mod</button>
+        <a id="download-mod" class="button success" hidden>下载 Mod 压缩包</a>
+      </div>
+      <p class="fine-print">导出后仍需进入《饥荒联机版》检查选人界面、移动、攻击、死亡和复活。</p>
+    </section>
+  </main>
+
+  <div id="busy" class="busy" hidden><div class="spinner"></div><span id="busy-text">正在处理…</span></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/demo.js"></script>
+</body>
+</html>

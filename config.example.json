@@ -1,0 +1,16 @@
+{
+  "game_dir": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Don't Starve Together",
+  "work_dir": "work",
+  "hunyuan": {
+    "secret_file": "secrets/hunyuan.local.json",
+    "model": "hy-image-v3.5-preview",
+    "endpoint": "https://tokenhub.tencentmaas.com/v1/wand/hunyuan-image/v35-generation",
+    "timeout_seconds": 300
+  },
+  "vision": {
+    "secret_file": "secrets/vision.local.json",
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "model": "qwen-vl-plus",
+    "timeout_seconds": 120
+  }
+}

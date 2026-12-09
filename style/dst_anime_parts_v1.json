@@ -1,0 +1,75 @@
+{
+  "id": "dst_anime_parts_v1",
+  "purpose": "整图优先的二次元 DST 角色 Mod：每个朝向先生成一张符合局内比例的完整母版，再从同一母版离线拆出全部部件，保持线条、配色、连接关系和统一世界尺度",
+  "generation_strategy": "whole_master_split",
+  "master_independent_views": true,
+  "master_head_crop_ratio": 0.63,
+  "reference_basis": {
+    "measurement": "七个参考 Mod 正面实际合成图的可见像素，标准头部层，不把垂到身体的长发末梢计入头高",
+    "front_head_height_ratio_median": 0.628,
+    "front_head_height_ratio_main_group": [0.58, 0.64],
+    "front_head_height_ratio_large_head_group": [0.729, 0.751],
+    "target_head_height_ratio": [0.60, 0.65]
+  },
+  "reference_library": {
+    "characters": ["wilson", "lake", "pinkwitch", "meruru", "shuoma", "riko", "hanna", "rien"],
+    "limb_guides": "work/style-lab/part-first/limb-guides/",
+    "portrait_sheet": "work/style-lab/part-first/portraits/portrait-reference-sheet.png",
+    "material_reference": "work/style-lab/part-first/mod-limb-library.png",
+    "note": "完整母版决定可见美术；原生关节枢轴、世界坐标尺度和动画矩阵是硬约束。部件只从母版离线切分，不再逐件 AI 重画"
+  },
+  "concept_prompt": "适合《饥荒联机版》角色 Mod 的二维手绘二次元角色身份参考，保留原作发型、瞳色和服装，不代替局内母版。",
+  "master_prompt": "绘制一张可直接离线拆件的《饥荒联机版》二次元完整角色母版，不是正常人体概念立绘，也不是多个独立部件的拼图。采用深褐而非纯黑的适中手绘线、轻微线宽变化、低饱和平涂、极少量清淡阴影与短排线。只画一个完整角色和指定朝向，中立待机，手臂自然下垂并略微离开躯干，双腿平行且脚间留小缝隙，两侧肩、肘、腕、髋、踝和鞋口分界清晰，两只手都为与原生方向一致的握拳，手指收拢。尽量避免躯干、手臂、手、腿和脚互相遮挡；交接处有可读轮廓，不能用大片同色区域吞掉部件边界。纯白均匀背景，完整露出头发到鞋底，四周留白，无地面、投影、手持物、透明棋盘格、辅助线、文字、水印或边框。",
+  "native_rig_prompt": "最后一张原生同朝向合成图只提供站姿、关节落点、握拳方向和整体取景，不复制 Wilson 的身份、发型、服装、五官或其 73% 头高。",
+  "master_reference_prompt": "前面的成功二次元角色 Mod 同朝向真实合成帧决定约 60% 的头身比，并提供深褐手绘线、低饱和平涂、少量排线和小尺寸可读性；严格沿用其头部与全身的相对高度，不复制其他角色身份。",
+  "proportion_prompt": "比例是第一优先级，高于身份参考图里的正常人体结构。参考七个成功角色 Mod 的正面实测中位数 62.8%，把角色画成约 1.6 头身的游戏木偶，而不是正常比例动漫少女，也不要照搬 Wilson 的 73% 巨头。按完整角色可见总高计算：头顶到下巴必须占全高 60% 至 65%，中心目标 63%，即下巴位于从头顶向下约 63% 的位置；头以下躯干、裙摆、腿和脚安排在剩余约 37% 内。腿脚整体只占全高 16% 至 21%，腿绝不能比头更长。躯干与下摆合计约 20% 至 26%，肩部到拳底约 28% 至 32%。单侧上臂可见高度约 12% 至 15%，小臂约 9% 至 11%，握拳手约 6% 至 8%，腿约 11% 至 14%，脚约 4% 至 6%。最后一张原生同朝向合成图提供关节落点和握拳姿势，前面的成功 Mod 合成帧提供约 60% 头高的直接视觉证据，必须优先模仿它们的大头短身轮廓；原始身份资料仅提取发型、服装和配色，其人体比例全部忽略。如果头高低于 58% 或高于 68%、头小身长、腿比头长或画成三头身以上，就是错误输出。上臂允许圆润泡泡袖，小臂和腿必须明显细长，手脚窄小、鞋底薄。拆件后仍须通过世界坐标审计。",
+  "identity_prompt": "中间的原始身份资料只决定当前角色的发型、瞳色、服装、饰件和配色，不改变原生局内比例、姿势和关节关系。",
+  "layer_prompt": "整图策略不使用 AI 逐层重绘；部件由 map-master 从同一母版离线采样，统一保留线宽、配色和连接关系。",
+  "part_prompt": "旧逐件提示词仅保留作历史记录；whole_master_split 策略禁止逐件 AI 生图。",
+  "part_reference_prompt": "原生 sprite 与同类 Mod 部件只用于历史排障，不参与整图拆分。",
+  "identity_free_parts": ["headbase", "face", "torso", "torso_pelvis", "arm_upper", "arm_lower", "hand", "leg", "foot"],
+  "native_alpha_parts": [],
+  "free_canvas_parts": ["arm_upper", "arm_lower", "hand", "leg", "foot"],
+  "geometry_policy": "native_world_envelope",
+  "geometry_audit": "audit-geometry",
+  "geometry_review": {
+    "extent_ratio": [0.75, 1.35],
+    "extent_ratio_by_symbol": {
+      "arm_upper": [0.70, 1.45],
+      "arm_lower": [0.75, 1.30],
+      "hand": [0.75, 1.30],
+      "leg": [0.75, 1.30],
+      "foot": [0.75, 1.30]
+    },
+    "area_ratio": [0.35, 3.0]
+  },
+  "expression_prompt": "保持同一角色的克制二维动画五官，不夸张卖萌，不改变头形与线宽。整图首轮只派生中性头，不用同角色 AI 图反复改表情。",
+  "icon_prompt": "头像直接从正面母版头部离线裁切并等比回填，不再次调用 AI。",
+  "portrait_prompt": "绘制一张《饥荒联机版》角色 Mod 的选人界面 bigportrait 专属立绘，不是游戏内拼接 sprite，也不是普通白底设定图。角色采用安静、克制的二维动画造型，深褐手绘线、低饱和平涂、少量排线与清淡阴影。参考板只用于学习共同画面结构：深灰/炭黑不规则盾形或徽章式外框，顶部有小尖冠或菱形装饰，底部有卷曲装饰，内部为低对比灰黑手绘纹理，人物居中并允许少量衣发越出内框，外沿有简洁浅色勾边。不要复制参考角色的身份、花、武器或配色，不要把多张立绘拼在一起。输出只有一张当前角色专属立绘，边框完整不裁切，四周保留少量均匀深色背景以便移除；无角色名、UI按钮、水印或多个人物。",
+  "negative_prompt": "多个角色、三视图拼图、互不相连的部件、其他身体部分、粗短圆柱四肢、肥厚手掌、五指张开、张开手掌、宽厚大腿、宽大头鞋、正常人体比例、三头身、四头身、五头身、六头身、七头身、头小身长、头高超过全身70%、下巴位于全身中点以上、腿比头长、长臂、长腿、手脚被遮挡、四肢交叉、四肢紧贴躯干、关节无分界、现代萌系闪亮大眼、粗睫毛、重腮红、油亮高光、写实人脸、3D、厚涂、空洞圆眼、极粗黑边、脏密交叉排线、复杂背景、透明棋盘格、文字、水印、边框",
+  "portrait_negative_prompt": "多个角色、多张立绘拼图、缺失或裁切外框、普通白底设定图、现代萌系闪亮大眼、粗睫毛、重腮红、油亮高光、写实人脸、3D、厚涂、角色名、UI按钮、水印",
+  "portrait_references": [
+    "work/style-lab/part-first/portraits/portrait-reference-sheet.png"
+  ],
+  "master_view_references": {
+    "front": [
+      "work/references/character-mod-renders/lake/idle_down.png",
+      "work/references/character-mod-renders/pinkwitch/idle_down.png",
+      "work/references/character-mod-renders/meruru/idle_down.png"
+    ],
+    "side": [
+      "work/references/character-mod-renders/lake/idle_facing5.png",
+      "work/references/character-mod-renders/pinkwitch/idle_facing5.png",
+      "work/references/character-mod-renders/meruru/idle_facing5.png"
+    ],
+    "back": [
+      "work/references/character-mod-renders/lake/idle_up.png",
+      "work/references/character-mod-renders/pinkwitch/idle_up.png",
+      "work/references/character-mod-renders/meruru/idle_up.png"
+    ]
+  },
+  "background_threshold": 32,
+  "concept_size": "1536x1024",
+  "master_size": "1024x1536",
+  "part_long_side": 1024
+}

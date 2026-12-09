@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DST 原生角色动画预览</title>
+  <link rel="stylesheet" href="/viewer.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>DST 原生角色动画预览</h1>
+      <p id="subtitle">直接播放 Klei build / anim 数据</p>
+    </div>
+    <div class="header-actions">
+      <a id="gallery-link" href="/data/sprite-gallery.png" target="_blank">部件总览</a>
+      <button id="export-frame">导出当前帧</button>
+    </div>
+  </header>
+
+  <main>
+    <aside class="animation-panel">
+      <label>动画包<select id="bank-select"></select></label>
+      <label>搜索<input id="animation-search" type="search" placeholder="idle / run / attack…"></label>
+      <div id="animation-count" class="muted"></div>
+      <nav id="animation-list" aria-label="动画列表"></nav>
+    </aside>
+
+    <section class="stage-panel">
+      <div class="stage-toolbar">
+        <button id="previous-frame" title="上一帧（左方向键）">‹</button>
+        <button id="play-toggle" class="primary" title="播放或暂停（空格）">暂停</button>
+        <button id="next-frame" title="下一帧（右方向键）">›</button>
+        <input id="timeline" type="range" min="0" max="0" value="0">
+        <span id="frame-label" class="numeric">0 / 0</span>
+      </div>
+      <div id="canvas-wrap">
+        <canvas id="stage"></canvas>
+        <div id="loading">正在载入角色…</div>
+      </div>
+      <div class="stage-toolbar secondary">
+        <label>装备<select id="equipment"><option value="unarmed">空手</option></select></label>
+        <label>速度<select id="speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select></label>
+        <label>缩放<input id="zoom" type="range" min="10" max="400" value="100"></label>
+        <button id="fit-view">适应画面</button>
+        <label><input id="full-sequence" type="checkbox"> 完整动作</label>
+        <label id="loop-frames-label">循环帧数<input id="loop-frames" type="number" min="0" max="9999" value="0"></label>
+        <label><input id="show-grid" type="checkbox" checked> 网格与原点</label>
+        <label><input id="show-labels" type="checkbox"> 部件名</label>
+        <label><input id="show-alternates" type="checkbox"> 全部备用层</label>
+        <label><input id="loop" type="checkbox" checked> 整体循环</label>
+      </div>
+      <div class="hint">空格：播放/暂停　←/→：逐帧　滚轮：缩放　拖动：平移</div>
+    </section>
+
+    <aside class="details-panel">
+      <section>
+        <h2 id="current-animation">尚未选择</h2>
+        <dl class="summary">
+          <div><dt>帧率</dt><dd id="frame-rate">—</dd></div>
+          <div><dt>状态路径</dt><dd id="state-path">—</dd></div>
+          <div><dt>当前状态</dt><dd id="current-state">—</dd></div>
+          <div><dt>可转移</dt><dd id="state-transitions">—</dd></div>
+          <div><dt>事件</dt><dd id="events">—</dd></div>
+          <div><dt>部件数</dt><dd id="element-count">—</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h2>当前帧部件</h2>
+        <label><input id="isolate-part" type="checkbox"> 仅显示选中部件</label>
+        <div id="parts-list"></div>
+      </section>
+      <section id="part-details">
+        <h2>部件属性</h2>
+        <img id="part-image" alt="选中的部件精灵图" hidden>
+        <pre id="part-json">点击左侧列表中的部件</pre>
+      </section>
+    </aside>
+  </main>
+  <script src="/viewer.js"></script>
+</body>
+</html>

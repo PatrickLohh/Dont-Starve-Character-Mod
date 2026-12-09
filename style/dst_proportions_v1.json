@@ -1,0 +1,16 @@
+{
+  "id": "dst_proportions_v1",
+  "source": "Native Klei sprite bounds transformed by idle animation matrices, not concept art",
+  "reference_characters": ["wilson", "wendy", "willow", "wathgrithr", "wx78"],
+  "front_median": {
+    "head_height_ratio": 0.6827,
+    "head_width_to_height": 0.6097,
+    "full_width_to_height": 0.8617
+  },
+  "production_constraints": {
+    "head_height_ratio_target": [0.63, 0.75],
+    "body": "Short torso, thin short limbs, small hands and feet; no normal anatomical or anime figure proportions",
+    "composition": "One complete neutral idle character per view, aligned to the native rig reference, no perspective posing",
+    "authority_order": ["native rig and assembled cast reference", "approved full-character master", "identity references", "text description"]
+  }
+}

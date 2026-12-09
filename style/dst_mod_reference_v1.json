@@ -1,0 +1,35 @@
+{
+  "id": "dst_mod_reference_v1",
+  "purpose": "从成功的创意工坊角色 Mod 归纳出的生产约束，作为母版驱动流程的机器可读依据",
+  "derived_from": [
+    "lake",
+    "pinkwitch",
+    "meruru"
+  ],
+  "verified_at": "2026-12-04",
+  "mechanism": {
+    "symbol_hash_reuse": "Mod 沿用原生符号名，因此符号哈希与原生完全一致（lake/pinkwitch/meruru 各有 14-15 个核心符号哈希命中原生）",
+    "animation_source": "Mod 可以只提供 build 与贴图，复用原生 player_basic/player_idles/player_actions/player_attacks 动画包；也可以自带完整动画库（pinkwitch 自带 2139 个动画）",
+    "native_pack_resolves_mod_build": "原生 idle_down 使用 25 个符号，Mod build 只要提供其中存在的符号即可渲染，缺失的 BEARD/SWAP_* 等可选层直接跳过",
+    "canvas_equals_bbox": "每张部件图的像素画布尺寸等于该帧 bbox 的 w/h，像素与世界单位 1:1；meruru 有 34 帧存在 1px 舍入差，属正常取整"
+  },
+  "canvas_conventions": {
+    "principle": "部件画布按整像素整数尺寸设定（通常 50/60/80/100/160/200/300/400 的整数倍），并在画布内留出透明边距，内容不贴边",
+    "head_group": "hair/headbase/face 共享同一正方画布（lake 400x400、pinkwitch 326x287、meruru headbase 310x290），三向与表情差分复用同一画布",
+    "torso_group": "torso 与 torso_pelvis 共享同一画布（lake 200x140、pinkwitch 160x120）",
+    "limb_group": "arm_upper/arm_upper_skin 80x80、arm_lower 50x50、hand/foot 100x100、leg 60x80",
+    "shared_canvas_across_frames": "同一符号的所有帧共用同一画布尺寸，帧间只改变内容，不改变画布"
+  },
+  "assembly_rules": {
+    "single_coordinate_space": "所有部件先按同一世界单位比例绘制，再按 1:1 贴回各自画布；禁止逐件独立 X/Y 非等比缩放",
+    "whole_master_split": "正式整图策略每个朝向只生成一张完整母版，部件从该母版离线切分；禁止把同角色母版交给 AI 逐件重画",
+    "generation_proportions": "母版生成时直接满足 profile 的头身与各肢段数值范围，不做事后身体压缩或逐件拉伸",
+    "anchor_from_native": "连接点与层级由原生动画矩阵提供，build 只提供同名符号的几何",
+    "direction_reuse": "同一符号的多帧可覆盖不同朝向，但必须共用画布与内容框约定",
+    "optional_layers": "hairfront/tail/skirt 等附加层是 Mod 专有符号，可缺省，不影响核心部件完整性判定"
+  },
+  "proportion_reference": {
+    "measured_from": "原生角色合成帧（dst-native-cast.json）",
+    "note": "母版必须在生成时符合所选 style profile 的游戏比例，不做事后身体压缩；原生数据只提供骨架和关节，不强制复制原生头身比"
+  }
+}

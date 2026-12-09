@@ -1,0 +1,21 @@
+# Local secrets
+/secrets/
+
+# Local runtime and research
+/.cache/
+/.venv/
+/work/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp

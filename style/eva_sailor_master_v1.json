@@ -1,0 +1,44 @@
+{
+  "id": "eva_sailor_master_v1",
+  "purpose": "绫波丽水手服专用的整图母版路线：以1995年EVA TV清淡赛璐璐和简洁红瞳为统一身份风格，以成功角色Mod的60%-65%头高为构图，再离线拆件",
+  "generation_strategy": "whole_master_split",
+  "master_independent_views": true,
+  "master_head_crop_ratio": 0.62,
+  "reference_basis": {
+    "front_head_height_ratio_median": 0.628,
+    "target_head_height_ratio": [0.60, 0.65],
+    "identity_era": "1995 EVA TV cel animation"
+  },
+  "concept_prompt": "1995年EVA TV原始动画气质的绫波丽水手服Q版角色，浅青蓝齐颌短发、简洁深红瞳、灰蓝背心裙、白水手领和暗红领结。清淡赛璐璐、安静表情、小头身以外的短身体，不画正常人体比例。",
+  "master_prompt": "绘制一张可直接离线拆件的绫波丽水手服完整角色母版，画风贴近1995年《新世纪福音战士》TV原始动画，而不是现代萌系插画。使用干净克制的细描线、清淡赛璐璐平涂、极少渐变和轻微阴影。浅青蓝齐颌短发用简洁分组和利落发梢；眼睛略小略窄，深红虹膜简化，不要心形、星形或双高光，不要粗睫毛、重卧蚕和重腮红；鼻子和嘴简洁，表情安静、平淡、疏离但不愤怒。只画一个完整角色和指定朝向，中立待机，双手四指收拢成原生小核桃状握拳，肩肘腕与裙摆、腿脚边界清楚，手臂略离躯干，双腿平行留缝。纯白背景，完整露出头发到鞋底，无地面、投影、花饰、蕾丝、文字或边框。",
+  "native_rig_prompt": "最后一张原生同朝向合成图只提供站姿、关节落点、握拳方向和整体取景，不复制Wilson的身份或其头身比。",
+  "master_reference_prompt": "前面的非AI人台与成功角色Mod合成帧只提供60%-65%头高、简洁水手服轮廓和原生握拳，不复制其他角色的眼睛、配饰、蕾丝或身份。",
+  "proportion_prompt": "比例按完整角色可见总高计算：头部含头发占60%至65%，中心63%；头以下短躯干、短裙、细短腿和小鞋安排在剩余约37%内。上臂约12%至15%，小臂约9%至11%，握拳手约6%至8%，腿约11%至14%，脚约4%至6%。手脚窄小、鞋底薄，禁止正常人体、长腿、肥厚手掌和大鞋。人台只提供比例，不允许用事后拉伸修正。",
+  "identity_prompt": "中间的原始身份资料只决定绫波丽的简洁红瞳、浅青蓝短发、两侧接口和水手服，不改变人台比例与握拳。",
+  "layer_prompt": "整图策略不使用AI逐层重绘；部件由map-master从同一母版离线采样。",
+  "part_prompt": "whole_master_split策略禁止逐件AI生图。",
+  "part_reference_prompt": "原生sprite与同类Mod部件只用于历史排障，不参与整图拆分。",
+  "identity_free_parts": ["headbase", "face", "torso", "torso_pelvis", "arm_upper", "arm_lower", "hand", "leg", "foot"],
+  "native_alpha_parts": [],
+  "free_canvas_parts": ["arm_upper", "arm_lower", "hand", "leg", "foot"],
+  "geometry_policy": "native_world_envelope",
+  "geometry_audit": "audit-geometry",
+  "geometry_review": {
+    "extent_ratio": [0.75, 1.35],
+    "extent_ratio_by_symbol": {
+      "arm_upper": [0.70, 1.45],
+      "arm_lower": [0.75, 1.30],
+      "hand": [0.75, 1.30],
+      "leg": [0.75, 1.30],
+      "foot": [0.75, 1.30]
+    },
+    "area_ratio": [0.35, 3.0]
+  },
+  "expression_prompt": "所有表情保持1995年EVA TV的清淡克制：简洁红瞳、极少高光、安静眉眼和小嘴，不做现代萌系夸张表情。",
+  "icon_prompt": "头像直接从正面母版头部离线裁切并等比回填，不再次调用AI。",
+  "negative_prompt": "正常人体比例、头小身长、长腿、三头身以上、心形瞳孔、星形瞳孔、双高光、闪亮大眼、粗睫毛、重卧蚕、重腮红、油亮头发、现代萌系、凶狠眼神、愤怒皱眉、粗黑三角眼线、黑手套、摊开手掌、五指张开、花朵、兔子、帽子、粉色裙装、胸口花饰、蕾丝、鞋饰、3D、厚涂、写实人脸、文字、水印、边框、透明棋盘格",
+  "background_threshold": 32,
+  "concept_size": "1536x1024",
+  "master_size": "1024x1024",
+  "part_long_side": 1024
+}
