@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-09 17:52
+- 变更：`style/dst_ink_v1.json`、`CHANGELOG.md`、Git 仓库配置
+- 内容：清理风格文件行尾空格，完成 52 个项目文件的初始提交 `7348ab1`；添加 GitHub 私有远程仓库 `https://github.com/PatrickLohh/Dont-Starve-Character-Mod.git`，本地仓库启用 TLS 证书校验，并将 `main` 推送及设置为跟踪 `origin/main`。`secrets/`、`work/`、缓存和大型素材保持排除。
+
 ## 2026-12-09 14:52
 - 变更：`dst_workflow/mannequin.py`、`dst_workflow/atelier.py`、`dst_workflow/qwen.py`、`work/characters/tomori_school/`、`work/_archive/moss_lantern/`、`plans/2026-12-09-new-character-production.md`、`style/art_lifecycle.json`、`CHANGELOG.md`
 - 内容：按“先细四肢人台、再正面母版”计划迭代。原创 `moss_lantern` 按用户要求停止并归档；改用高松灯，仅使用官方原始资料与新人台。修复无原生骨架时提示词仍误称 Wilson，以及 Qwen 身份说明硬编码绫波丽的问题。混元三次与 Qwen 两次生成均未同时满足 60%–65% 头高、细四肢和握拳，9 张母版/派生图全部永久弃用；首轮 Qwen 实测头高约 43.3%。当前无 accepted 母版，未生成侧背面、未拆件、未导出 Mod。停止继续付费抽卡，下一步改评真实姿态控制后端或人工合格母版。
